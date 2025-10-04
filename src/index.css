@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Mars Mission Control Theme */
+    --background: 0 0% 7%;
+    --foreground: 180 100% 90%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 14 86% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 186 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 180 20% 65%;
+
+    --accent: 186 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 186 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Mars theme gradients */
+    --gradient-mars: linear-gradient(135deg, hsl(14 86% 55%) 0%, hsl(16 82% 45%) 100%);
+    --gradient-space: linear-gradient(180deg, hsl(0 0% 7%) 0%, hsl(230 20% 12%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(0 0% 100% / 0.1) 0%, hsla(0 0% 100% / 0.05) 100%);
+    
+    /* Glows */
+    --glow-cyan: 0 0 20px hsla(186 100% 50% / 0.5), 0 0 40px hsla(186 100% 50% / 0.3);
+    --glow-mars: 0 0 20px hsla(14 86% 55% / 0.5), 0 0 40px hsla(14 86% 55% / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Glassmorphism utilities */
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-xl;
+  }
+
+  /* Glow effects */
+  .glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glow-mars {
+    box-shadow: var(--glow-mars);
+  }
+
+  /* Neon input */
+  .neon-input {
+    @apply bg-transparent border-b-2 border-white/20 focus:border-secondary focus:outline-none transition-all duration-300;
+  }
+
+  .neon-input:focus {
+    box-shadow: 0 2px 10px hsla(186 100% 50% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
